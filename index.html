@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CreditAssist AI</title>
+  <meta name="description" content="Proof of concept: AI assistant for credit advisors. Analyse credit reports, get recommendations, draft messages, manage cases and measure AI impact.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><path d='M9 17l4 4 10-10' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">✓</div>
+        <div><div class="brand-name">CreditAssist AI</div><div class="brand-sub">Advisor workspace</div></div>
+      </div>
+      <nav id="nav">
+        <div class="nav-group">Advisor</div>
+        <a href="#/" data-route="home"><span class="ic">⌂</span>Today</a>
+        <a href="#/analysis" data-route="analysis"><span class="ic">▤</span>Report Analysis</a>
+        <a href="#/recommendations" data-route="recommendations"><span class="ic">✦</span>AI Recommendations</a>
+        <a href="#/assistant" data-route="assistant"><span class="ic">✉</span>AI Chat Assistant</a>
+        <a href="#/customers" data-route="customers"><span class="ic">☰</span>Customers &amp; Cases</a>
+        <div class="nav-group">Manager</div>
+        <a href="#/productivity" data-route="productivity"><span class="ic">▥</span>Advisor Productivity</a>
+        <a href="#/impact" data-route="impact"><span class="ic">⚡</span>AI Impact</a>
+        <div class="nav-group">System</div>
+        <a href="#/settings" data-route="settings"><span class="ic">⚙</span>Settings</a>
+      </nav>
+      <div class="sidebar-foot">Proof of concept · synthetic data only</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+        <h1 id="pageTitle">Today</h1>
+        <div class="topbar-right">
+          <span class="mode-pill" id="modePill">Demo AI</span>
+          <label class="user-select"><span>Signed in as</span>
+            <select id="userSelect"></select>
+          </label>
+        </div>
+      </header>
+      <main id="view" class="view"></main>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <div id="drawer" class="drawer" aria-hidden="true"><div class="drawer-panel" id="drawerPanel"></div></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+  <script src="js/data.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
